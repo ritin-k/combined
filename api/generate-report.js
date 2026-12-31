@@ -3,22 +3,22 @@ async function generateReport() {
 
   await generate({
     jsonDir: 'reports/json/',
-    reportPath: 'reports/html/',
-    openReportInBrowser: !process.env.CI,
+    reportPath: 'reports/html-multiple/',
+    openReportInBrowser: false,
     saveCollectedJSON: true,
-    pageFooter: '<p align="center">This is Run Team Automation Report</p>',
-    pageTitle: 'MuleSoft Run Team Automation Report',
-    reportName: 'MuleSoft Run Team Test Case Report',
+    pageFooter: '<p align="center">API Automation Cucumber Report</p>',
+    pageTitle: 'API Automation Cucumber Report',
+    reportName: 'API Automation Test Execution Report',
     displayDuration: true,
     metadata: {
       browser: {
-        name: 'chrome',
-        version: '120',
+        name: 'Node.js',
+        version: process.version,
       },
       device: process.env.CI ? 'GitHub Actions runner' : 'Local test machine',
       platform: {
         name: process.env.RUNNER_OS || process.platform,
-        version: process.env.ImageOS || 'local',
+        version: process.env.ImageOS || process.arch,
       },
     },
   });
