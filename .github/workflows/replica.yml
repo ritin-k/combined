@@ -32,8 +32,6 @@ on:
 permissions:
   contents: read
   actions: read
-  pages: write
-  id-token: write
 
 jobs:
   run-tests:
@@ -66,26 +64,16 @@ jobs:
             npx cucumber-js "features/$SUITE"
           fi
 
-      - name: Generate Cucumber HTML reports
+      - name: Generate Multiple Cucumber HTML report
         if: always()
         run: npm run report
 
-      - name: Generate live report summary
-        if: always()
-        run: node -e "const fs=require('fs'); const p='reports/json/cucumber-report.json'; let passed=0,failed=0,skipped=0,scenarios=0,duration=0; if(fs.existsSync(p)){for(const f of JSON.parse(fs.readFileSync(p,'utf8'))){for(const e of f.elements||[]) if(e.type==='scenario'){scenarios++;let status='passed';for(const s of e.steps||[]) {duration+=s.result?.duration||0;if(s.result?.status==='failed') status='failed';if(s.result?.status==='skipped'&&status==='passed') status='skipped';}if(status==='passed')passed++;else if(status==='failed')failed++;else skipped++;}}} fs.mkdirSync('reports',{recursive:true});fs.writeFileSync('reports/summary.json',JSON.stringify({passed,failed,skipped,scenarios,durationMilliseconds:Math.round(duration/1000000),generatedAt:new Date().toISOString()},null,2));"
-
-      - name: Verify Multiple Cucumber report
+      - name: Verify report output
         if: always()
         run: |
+          ls -la reports
+          ls -la reports/html-multiple
           test -f reports/html-multiple/index.html
-          test -f reports/summary.json
-          test -f reports/json/cucumber-report.json
-          echo "Cucumber HTML report: reports/html-multiple/index.html"
-
-      - name: Publish Cucumber summary to GitHub step summary
-        if: always()
-        run: |
-          node -e "const fs=require('fs'); const p='reports/summary.json'; const s=fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):{passed:0,failed:0,skipped:0,scenarios:0,durationMilliseconds:0}; const md=['## Multiple Cucumber HTML Report','',`- **Passed:** ${s.passed}`,`- **Failed:** ${s.failed}`,`- **Skipped:** ${s.skipped}`,`- **Scenarios:** ${s.scenarios}`,`- **Duration:** ${s.durationMilliseconds} ms`,`- **Report:** \\`reports/html-multiple/index.html\\``,''].join('\n'); fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md);"
 
       - name: Upload Multiple Cucumber HTML report
         if: always()
@@ -95,21 +83,3 @@ jobs:
           path: api/reports/html-multiple/
           if-no-files-found: error
           retention-days: 30
-
-      - name: Upload GitHub Pages report
-        if: always() && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: api/reports/html-multiple/
-
-  publish-pages:
-    if: always() && github.ref == 'refs/heads/main'
-    needs: run-tests
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy Cucumber report to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
