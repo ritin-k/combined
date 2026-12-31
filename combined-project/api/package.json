@@ -1,0 +1,36 @@
+{
+  "name": "api-automation-framework",
+  "version": "1.0.0",
+  "description": "API Automation POC using Playwright, TypeScript and Cucumber BDD",
+  "main": "cucumber.js",
+  "scripts": {
+    "test": "cucumber-js",
+    "report": "node generate-report.js",
+    "test:get": "cucumber-js features/GET",
+    "test:post": "cucumber-js features/POST",
+    "test:put": "cucumber-js features/PUT",
+    "test:patch": "cucumber-js features/PATCH",
+    "test:delete": "cucumber-js features/DELETE"
+  },
+  "keywords": [
+    "api-automation",
+    "playwright",
+    "cucumber",
+    "typescript",
+    "bdd",
+    "multiple-reporting"
+  ],
+  "author": "Ritin",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@types/chai": "4.3.20",
+    "@types/node": "^26.6.12",
+    "chai": "4.5.0",
+    "multiple-cucumber-html-reporter": "^4.8.0",
+    "playwright": "^1.66.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

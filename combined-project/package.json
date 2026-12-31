@@ -1,0 +1,10 @@
+{
+  "name": "combined-project",
+  "private": true,
+  "scripts": {
+    "setup": "npm ci --prefix api && npm ci --prefix ui",
+    "test": "npm test --prefix api",
+    "ui": "npm run dev:all --prefix ui",
+    "build": "npm run build --prefix ui"
+  }
+}
