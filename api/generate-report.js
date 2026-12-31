@@ -4,7 +4,7 @@ async function generateReport() {
   await generate({
     jsonDir: 'reports/json/',
     reportPath: 'reports/html/',
-    openReportInBrowser: true,
+    openReportInBrowser: !process.env.CI,
     saveCollectedJSON: true,
     pageFooter: '<p align="center">This is Run Team Automation Report</p>',
     pageTitle: 'MuleSoft Run Team Automation Report',
@@ -15,10 +15,10 @@ async function generateReport() {
         name: 'chrome',
         version: '120',
       },
-      device: 'Local test machine',
+      device: process.env.CI ? 'GitHub Actions runner' : 'Local test machine',
       platform: {
-        name: 'ios',
-        version: '16.04',
+        name: process.env.RUNNER_OS || process.platform,
+        version: process.env.ImageOS || 'local',
       },
     },
   });
